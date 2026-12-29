@@ -1,0 +1,33 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "schema-portability-gate"
+version = "0.1.0"
+description = "A CI gate that checks a whole folder of structured-output JSON Schemas for cross-provider portability problems, built on llm-schema-doctor."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+authors = [
+    { name = "Jenny2991-ops" },
+]
+keywords = ["llm", "json-schema", "structured-outputs", "ci", "portability"]
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+]
+dependencies = [
+    "llm-schema-doctor>=1.0,<2",
+]
+
+[project.scripts]
+schema-portability-gate = "schema_portability_gate.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/Jenny2991-ops/schema-portability-gate"
+"Built on: llm-schema-doctor" = "https://github.com/saiprasadveluru139/llm-schema-doctor"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/schema_portability_gate"]
